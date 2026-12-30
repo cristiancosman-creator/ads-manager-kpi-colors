@@ -66,6 +66,9 @@ function applyTheme() {
   button:hover,[role="button"]:hover{background:#1d1d24!important}
   .kpi-footer{background:#17171d!important;border-top:2px solid #33333d!important;box-shadow:0 -12px 32px rgba(0,0,0,.65)!important;position:sticky!important;bottom:0!important;z-index:50!important}
   .kpi-footer *{font-weight:800!important}
+  nav,aside,[role="navigation"],[role="dialog"],[role="menu"],[role="listbox"],[role="tooltip"]{background:#121218!important;border:1px solid #2a2a33!important;box-shadow:0 18px 48px rgba(0,0,0,.7)!important}
+  nav a,aside a,[role="menuitem"],[role="option"]{border-radius:10px!important;padding:6px 10px!important}
+  nav a:hover,aside a:hover,[role="menuitem"]:hover,[role="option"]:hover{background:#1e1e27!important}
   [role="grid"],[role="table"]{background:${panel}!important}
   [role="columnheader"],th{color:${muted}!important;background:${bg}!important;font-weight:800!important;letter-spacing:.05em!important;text-transform:uppercase!important;font-size:11px!important}
   [role="gridcell"],td{font-weight:600!important;font-variant-numeric:tabular-nums!important;border-color:${border}!important}
