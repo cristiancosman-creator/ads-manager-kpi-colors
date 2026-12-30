@@ -80,10 +80,10 @@ setInterval(schedule, 3000);
 // le cache-uieste local si le reimprospateaza la 5 minute. Daca fetch-ul pica, raman ultimele reguli bune.
 async function fetchRemoteRules() {
   const {configUrl, githubToken} = await chrome.storage.local.get({configUrl: "https://raw.githubusercontent.com/cristiancosman-creator/ads-manager-kpi-colors/main/rules.json", githubToken: ""});
-  if (!configUrl) return;
+  const url = configUrl || "https://raw.githubusercontent.com/cristiancosman-creator/ads-manager-kpi-colors/main/rules.json";
   try {
     const headers = githubToken ? {"Authorization": "Bearer " + githubToken, "Accept": "application/vnd.github.raw+json"} : {};
-    const res = await fetch(configUrl + (configUrl.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache: "no-store", headers});
+    const res = await fetch(url + (configUrl.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache: "no-store", headers});
     if (!res.ok) return;
     const data = await res.json();
     const resolved = resolveConfig(data); const remote = resolved.rules; currentTheme = resolved.theme; applyTheme(currentTheme);
