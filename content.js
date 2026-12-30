@@ -28,9 +28,9 @@ function resolveConfig(cfg) {
 }
 async function fetchConfig() {
   try {
-    const res = await fetch(CONFIG_URL + "?t=" + Date.now(), {cache: "no-store"});
-    if (!res.ok) return;
-    const cfg = await res.json();
+    const resp = await chrome.runtime.sendMessage({type: "fetchConfig"});
+    if (!resp || !resp.ok) return;
+    const cfg = resp.cfg;
     const r = resolveConfig(cfg);
     rules = r.rules; theme = r.theme; window.__themeCss = (cfg.accounts && cfg.accounts[accountId()] && cfg.accounts[accountId()].themeCss) || null;
     chrome.storage.local.set({cachedConfig: cfg});
