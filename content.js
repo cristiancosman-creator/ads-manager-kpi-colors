@@ -55,8 +55,8 @@ function apply() {
     const key = st ? JSON.stringify(st) + value : "";
     if (cell.dataset.kpiStyled === key) continue;
     cell.dataset.kpiStyled = key;
-    cell.style.color = st?.color || "";
-    cell.style.backgroundColor = st?.background || "";
+    if (st?.color) cell.style.setProperty("color", st.color, "important"); else cell.style.removeProperty("color");
+    if (st?.background) cell.style.setProperty("background-color", st.background, "important"); else cell.style.removeProperty("background-color");
     cell.style.fontWeight = st?.fontWeight || "";
     cell.style.fontSize = st?.fontSize || "";
     cell.querySelectorAll("*").forEach(el => {
@@ -84,16 +84,16 @@ async function fetchRemoteRules() {
   try {
     const headers = githubToken ? {"Authorization": "Bearer " + githubToken, "Accept": "application/vnd.github.raw+json"} : {};
     const res = await fetch(url + (configUrl.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache: "no-store", headers});
-    if (!res.ok) { badge("config HTTP " + res.status); return; }
+    if (!res.ok) {  return; }
     const data = await res.json();
     const resolved = resolveConfig(data); const remote = resolved.rules; currentTheme = resolved.theme; applyTheme(currentTheme);
     if (Array.isArray(remote) && remote.length) {
       rules = remote;
       await chrome.storage.local.set({cachedRules: remote, cachedAt: Date.now()});
       document.querySelectorAll("[data-kpi-styled]").forEach(e => delete e.dataset.kpiStyled);
-      schedule(); badge("config OK, cont=" + (currentAccountId()||"?") + ", reguli=" + remote.length + ", tema=" + (currentTheme ? "ON" : "OFF"));
-    } else { badge("config fara reguli"); }
-  } catch (e) { badge("eroare fetch: " + e.message); }
+      schedule(); 
+    } else {  }
+  } catch (e) {  }
 }
 chrome.storage.local.get({cachedRules: null}, d => { if (d.cachedRules) { rules = d.cachedRules; schedule(); } fetchRemoteRules(); });
 setInterval(fetchRemoteRules, 5 * 60 * 1000);
@@ -136,11 +136,11 @@ function applyTheme(theme) {
         muted = theme.muted || "#9a9aa3", border = theme.border || "#1f1f23", accent = theme.accent || "#ffffff";
   el.textContent = `
   html,body{background:${bg}!important;color:${text}!important}
-  body *{border-color:${border}!important}
-  div,section,main,header,nav,aside,table,thead,tbody,tr,td,th,ul,li,form{background-color:transparent!important;color:${text}!important}
-  [role="grid"],[role="table"],table{background:${panel}!important;border-radius:14px!important}
+  body *:not(button):not(input):not(select):not(textarea){background-color:transparent!important;border-color:${border}!important}
+  body,body div,body span,body p,body td,body th,body li,body label{color:${text}}
+  [role="grid"],[role="table"],table{background:${panel}!important}
   [role="columnheader"],th{color:${muted}!important;font-weight:800!important;letter-spacing:.06em!important;text-transform:uppercase!important;font-size:11px!important;background:${bg}!important}
-  [role="row"]:hover,[role="gridcell"]:hover,tr:hover td{background:rgba(255,255,255,.04)!important}
+  [role="row"]:hover,tr:hover td{background:rgba(255,255,255,.04)!important}
   [role="gridcell"],td{font-weight:600!important;font-variant-numeric:tabular-nums!important}
   a{color:${accent}!important;font-weight:700!important}
   input,select,textarea{background:${panel}!important;color:${text}!important;border:1px solid ${border}!important;border-radius:10px!important}
