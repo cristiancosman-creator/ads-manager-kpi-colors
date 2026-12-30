@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "updated": "2026-12-30",
   "default": [
     {
@@ -205,7 +205,7 @@
           ]
         }
       ],
-      "themeCss": "\n/* Dark elegant prin inversare controlata: pastreaza layout, iconite, switch-uri, headere */\nhtml{filter:invert(1) hue-rotate(180deg)!important;background:#050505!important;color-scheme:dark!important}\nimg,video,canvas,[style*=\"background-image\"]{filter:invert(1) hue-rotate(180deg)!important}\nbody{font-family:Inter,system-ui,-apple-system,\"Segoe UI\",sans-serif!important}\nbody [data-kpi-color=\"#2ee66b\"],body [data-kpi-color=\"#2ee66b\"] *{color:#0a7d2c!important;font-weight:900!important;text-decoration:none!important;background:rgba(10,125,44,.15)!important}\nbody [data-kpi-color=\"#ff4d4d\"],body [data-kpi-color=\"#ff4d4d\"] *{color:#c62828!important;font-weight:900!important;text-decoration:none!important;background:rgba(198,40,40,.15)!important}\n"
+      "themeCss": "\n/* Dark elegant prin inversare controlata: pastreaza layout, iconite, switch-uri, headere */\nhtml{filter:invert(1) hue-rotate(180deg)!important;background:#050505!important;color-scheme:dark!important}\nimg,video,canvas,[style*=\"background-image\"]{filter:invert(1) hue-rotate(180deg)!important}\nbody{font-family:Inter,system-ui,-apple-system,\"Segoe UI\",sans-serif!important}\nbody [data-kpi-color=\"#2ee66b\"],body [data-kpi-color=\"#2ee66b\"] *{color:#0a7d2c!important;font-weight:900!important;text-decoration:none!important;background:rgba(10,125,44,.15)!important}\nbody [data-kpi-color=\"#ff4d4d\"],body [data-kpi-color=\"#ff4d4d\"] *{color:#c62828!important;font-weight:900!important;text-decoration:none!important;background:rgba(198,40,40,.15)!important}\n\na{text-decoration:none!important}\nbody [data-kpi-color]{filter:invert(1) hue-rotate(180deg)!important;border-radius:8px!important}\nbody [data-kpi-color=\"#2ee66b\"],body [data-kpi-color=\"#2ee66b\"] *{color:#2ee66b!important;background:rgba(46,230,107,.18)!important;font-weight:900!important;text-decoration:none!important}\nbody [data-kpi-color=\"#ff4d4d\"],body [data-kpi-color=\"#ff4d4d\"] *{color:#ff4d4d!important;background:rgba(255,77,77,.18)!important;font-weight:900!important;text-decoration:none!important}\n"
     }
   }
 }
