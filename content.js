@@ -79,7 +79,7 @@ setInterval(schedule, 3000);
 // --- Remote config: extensia trage regulile dintr-un JSON gazduit (GitHub raw / server propriu),
 // le cache-uieste local si le reimprospateaza la 5 minute. Daca fetch-ul pica, raman ultimele reguli bune.
 async function fetchRemoteRules() {
-  const {configUrl, githubToken} = await chrome.storage.local.get({configUrl: "", githubToken: ""});
+  const {configUrl, githubToken} = await chrome.storage.local.get({configUrl: "https://raw.githubusercontent.com/cristiancosman-creator/ads-manager-kpi-colors/main/rules.json", githubToken: ""});
   if (!configUrl) return;
   try {
     const headers = githubToken ? {"Authorization": "Bearer " + githubToken, "Accept": "application/vnd.github.raw+json"} : {};
