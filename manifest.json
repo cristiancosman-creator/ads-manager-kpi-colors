@@ -1,0 +1,33 @@
+{
+  "action": {
+    "default_popup": "options.html",
+    "default_title": "Ads Manager KPI Colors \u2014 click for rules"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "content.js"
+      ],
+      "matches": [
+        "https://adsmanager.facebook.com/*",
+        "https://business.facebook.com/adsmanager/*"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "description": "Conditional formatting for Ads Manager KPIs: colors, bold and backgrounds based on your own rules.",
+  "host_permissions": [
+    "https://adsmanager.facebook.com/*",
+    "https://business.facebook.com/*",
+    "https://raw.githubusercontent.com/*",
+    "https://gist.githubusercontent.com/*",
+    "https://api.github.com/*"
+  ],
+  "manifest_version": 3,
+  "name": "Ads Manager KPI Colors",
+  "options_page": "options.html",
+  "permissions": [
+    "storage"
+  ],
+  "version": "1.2.0"
+}
