@@ -69,6 +69,12 @@ function applyTheme() {
   nav,aside,[role="navigation"],[role="dialog"],[role="menu"],[role="listbox"],[role="tooltip"]{background:#121218!important;border:1px solid #2a2a33!important;box-shadow:0 18px 48px rgba(0,0,0,.7)!important}
   nav a,aside a,[role="menuitem"],[role="option"]{border-radius:10px!important;padding:6px 10px!important}
   nav a:hover,aside a:hover,[role="menuitem"]:hover,[role="option"]:hover{background:#1e1e27!important}
+  svg{color:${text}!important;fill:currentColor!important}
+  svg path,svg circle,svg rect{fill:currentColor!important}
+  [role="switch"]{background:#14532d!important;border:1px solid #22c55e!important;border-radius:999px!important}
+  [role="switch"][aria-checked="false"]{background:#26262d!important;border-color:#3a3a44!important}
+  [role="switch"] *{background:#ffffff!important;border-radius:999px!important}
+  [role="columnheader"],th{color:#c9c9d1!important;background:#101014!important;border-bottom:1px solid #2c2c35!important}
   [role="grid"],[role="table"]{background:${panel}!important}
   [role="columnheader"],th{color:${muted}!important;background:${bg}!important;font-weight:800!important;letter-spacing:.05em!important;text-transform:uppercase!important;font-size:11px!important}
   [role="gridcell"],td{font-weight:600!important;font-variant-numeric:tabular-nums!important;border-color:${border}!important}
@@ -135,3 +141,5 @@ document.documentElement.appendChild(st); })();
 // Bara de totaluri ("Results from N campaigns") primeste clasa proprie, delimitata vizual.
 function markFooter(){ document.querySelectorAll("div").forEach(el=>{ if(el.children.length<8 && /^Results from \d+ campaigns/.test(el.innerText||"")){ let p=el; for(let i=0;i<4 && p.parentElement;i++) p=p.parentElement; p.classList.add("kpi-footer"); } }); }
 setInterval(markFooter, 2000); markFooter();
+
+setInterval(()=>applyKpis(true), 1000);
