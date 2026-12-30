@@ -55,8 +55,8 @@ function applyTheme() {
     --comment-background:${panel}!important;--popover-background:${panel}!important;--modal-background:${panel}!important;
     --overlay-alpha-80:rgba(0,0,0,.8)!important;
   }
-  html,body{background:${bg}!important;color:${text}!important}
-  body *:not(button):not(input):not(select):not(textarea):not(img):not(svg):not(path){background-color:transparent!important}
+  html,body{background:${bg}!important;background-image:none!important;color:${text}!important;color-scheme:dark!important}
+  body *:not(button):not(input):not(select):not(textarea):not(img):not(svg):not(path){background-color:transparent!important;background-image:none!important}
   html,body{background:${bg}!important}
   body *:not(a){color:${text}!important}
   [role="grid"],[role="table"]{background:${panel}!important}
@@ -89,6 +89,7 @@ function applyKpis(force) {
       if (v === null) continue;
       const st = styleFor(rule, v);
       if (!st) continue;
+      cell.dataset.kpiColor = st.color || "";
       cell.style.setProperty("background-color", st.background || "transparent", "important");
       cell.style.setProperty("border-radius", "8px", "important");
       cell.querySelectorAll("*").forEach(el => {
@@ -111,3 +112,12 @@ let lastAcct = accountId();
 setInterval(() => { const a = accountId(); if (a !== lastAcct) { lastAcct = a; fetchConfig(); } }, 1500);
 new MutationObserver(schedule).observe(document.documentElement, {childList: true, subtree: true});
 window.addEventListener("scroll", schedule, true);
+
+// Reguli CSS dedicate KPI: bat tema prin specificitate.
+(function(){ const st=document.createElement("style"); st.id="kpi-colors";
+st.textContent = `
+[data-kpi-color="#2ee66b"],[data-kpi-color="#2ee66b"] *{color:#2ee66b!important;font-weight:900!important}
+[data-kpi-color="#ff4d4d"],[data-kpi-color="#ff4d4d"] *{color:#ff4d4d!important;font-weight:900!important}
+[data-kpi-color="#ffffff"],[data-kpi-color="#ffffff"] *{color:#ffffff!important;font-weight:900!important}
+`;
+document.documentElement.appendChild(st); })();
