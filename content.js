@@ -84,16 +84,16 @@ async function fetchRemoteRules() {
   try {
     const headers = githubToken ? {"Authorization": "Bearer " + githubToken, "Accept": "application/vnd.github.raw+json"} : {};
     const res = await fetch(url + (configUrl.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache: "no-store", headers});
-    if (!res.ok) return;
+    if (!res.ok) { badge("config HTTP " + res.status); return; }
     const data = await res.json();
     const resolved = resolveConfig(data); const remote = resolved.rules; currentTheme = resolved.theme; applyTheme(currentTheme);
     if (Array.isArray(remote) && remote.length) {
       rules = remote;
       await chrome.storage.local.set({cachedRules: remote, cachedAt: Date.now()});
       document.querySelectorAll("[data-kpi-styled]").forEach(e => delete e.dataset.kpiStyled);
-      schedule();
-    }
-  } catch (e) { /* offline / gazduire picata: raman regulile cache-uite */ }
+      schedule(); badge("config OK, cont=" + (currentAccountId()||"?") + ", reguli=" + remote.length + ", tema=" + (currentTheme ? "ON" : "OFF"));
+    } else { badge("config fara reguli"); }
+  } catch (e) { badge("eroare fetch: " + e.message); }
 }
 chrome.storage.local.get({cachedRules: null}, d => { if (d.cachedRules) { rules = d.cachedRules; schedule(); } fetchRemoteRules(); });
 setInterval(fetchRemoteRules, 5 * 60 * 1000);
@@ -148,3 +148,15 @@ function applyTheme(theme) {
   ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2a2a30;border-radius:8px}::-webkit-scrollbar-track{background:${bg}}
   `;
 }
+
+
+// --- Diagnostic badge (temporar): arata in colt daca extensia ruleaza, contul detectat si statusul config-ului.
+function badge(msg) {
+  let el = document.getElementById("kpi-badge");
+  if (!el) { el = document.createElement("div"); el.id = "kpi-badge";
+    el.style.cssText = "position:fixed;bottom:12px;left:12px;z-index:2147483647;background:#111;color:#2ee66b;font:700 12px system-ui;padding:8px 12px;border-radius:10px;border:1px solid #2ee66b";
+    document.documentElement.appendChild(el); }
+  el.textContent = "KPI Colors: " + msg;
+}
+badge("pornit, cont=" + (currentAccountId() || "?"));
+const _origFetch = fetchRemoteRules;
