@@ -59,6 +59,13 @@ function applyTheme() {
   body *:not(button):not(input):not(select):not(textarea):not(img):not(svg):not(path){background-color:transparent!important;background-image:none!important}
   html,body{background:${bg}!important}
   body *:not(a){color:${text}!important}
+  [role="grid"],[role="table"]{background:#0a0a0c!important}
+  [role="row"]:nth-child(even),tr:nth-child(even) td{background:rgba(255,255,255,.018)!important}
+  [role="gridcell"]>div>div:last-child,[role="gridcell"] span:last-child{opacity:.55}
+  button,[role="button"]{background:#15151a!important;color:${text}!important;border:1px solid #26262d!important}
+  button:hover,[role="button"]:hover{background:#1d1d24!important}
+  .kpi-footer{background:#17171d!important;border-top:2px solid #33333d!important;box-shadow:0 -12px 32px rgba(0,0,0,.65)!important;position:sticky!important;bottom:0!important;z-index:50!important}
+  .kpi-footer *{font-weight:800!important}
   [role="grid"],[role="table"]{background:${panel}!important}
   [role="columnheader"],th{color:${muted}!important;background:${bg}!important;font-weight:800!important;letter-spacing:.05em!important;text-transform:uppercase!important;font-size:11px!important}
   [role="gridcell"],td{font-weight:600!important;font-variant-numeric:tabular-nums!important;border-color:${border}!important}
@@ -121,3 +128,7 @@ st.textContent = `
 [data-kpi-color="#ffffff"],[data-kpi-color="#ffffff"] *{color:#ffffff!important;font-weight:900!important}
 `;
 document.documentElement.appendChild(st); })();
+
+// Bara de totaluri ("Results from N campaigns") primeste clasa proprie, delimitata vizual.
+function markFooter(){ document.querySelectorAll("div").forEach(el=>{ if(el.children.length<8 && /^Results from \d+ campaigns/.test(el.innerText||"")){ let p=el; for(let i=0;i<4 && p.parentElement;i++) p=p.parentElement; p.classList.add("kpi-footer"); } }); }
+setInterval(markFooter, 2000); markFooter();
