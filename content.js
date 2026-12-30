@@ -56,8 +56,9 @@ function applyTheme() {
     --overlay-alpha-80:rgba(0,0,0,.8)!important;
   }
   html,body{background:${bg}!important;color:${text}!important}
-  body div,body section,body header,body nav,body aside,body main,body ul,body li,body table,body thead,body tbody,body tr{background-color:transparent!important}
-  body,body div,body span,body p,body td,body th,body li,body label,body h1,body h2,body h3{color:${text}}
+  body *:not(button):not(input):not(select):not(textarea):not(img):not(svg):not(path){background-color:transparent!important}
+  html,body{background:${bg}!important}
+  body *:not(a){color:${text}!important}
   [role="grid"],[role="table"]{background:${panel}!important}
   [role="columnheader"],th{color:${muted}!important;background:${bg}!important;font-weight:800!important;letter-spacing:.05em!important;text-transform:uppercase!important;font-size:11px!important}
   [role="gridcell"],td{font-weight:600!important;font-variant-numeric:tabular-nums!important;border-color:${border}!important}
@@ -72,36 +73,31 @@ function applyTheme() {
 function applyKpis(force) {
   if (!rules.length) return;
   const headers = [...document.querySelectorAll('[role="columnheader"], th')];
-  if (!headers.length) return;
-  const colRules = headers.map(h => {
+  for (const h of headers) {
     const t = norm(h.innerText);
-    return rules.find(r => (r.column || []).some(c => t.includes(norm(c)))) || null;
-  });
-  if (!colRules.some(Boolean)) return;
-  const rows = document.querySelectorAll('[role="row"], tr');
-  for (const row of rows) {
-    const cells = row.querySelectorAll(':scope > [role="gridcell"], :scope > [role="cell"], :scope > td');
-    cells.forEach((cell, i) => {
-      const rule = colRules[i];
-      if (!rule) return;
+    const rule = rules.find(r => (r.column || []).some(c => t.includes(norm(c))));
+    if (!rule) continue;
+    const hr = h.getBoundingClientRect();
+    if (hr.width < 10) continue;
+    const cells = document.querySelectorAll('[role="gridcell"], td');
+    for (const cell of cells) {
+      const r = cell.getBoundingClientRect();
+      if (r.width < 10 || r.height < 5) continue;
+      const cx = r.left + r.width / 2;
+      if (cx < hr.left - 4 || cx > hr.right + 4) continue;
       const v = parseNum(cell.innerText);
-      if (v === null) return;
+      if (v === null) continue;
       const st = styleFor(rule, v);
-      const key = (st ? JSON.stringify(st) : "") + "|" + v;
-      if (!force && cell.dataset.kpi === key) return;
-      cell.dataset.kpi = key;
-      if (st) {
-        cell.style.setProperty("background-color", st.background || "transparent", "important");
-        cell.style.setProperty("border-radius", "8px", "important");
-        cell.querySelectorAll("*").forEach(el => {
-          if (st.color) el.style.setProperty("color", st.color, "important");
-          if (st.fontWeight) el.style.setProperty("font-weight", st.fontWeight, "important");
-          if (st.fontSize) el.style.setProperty("font-size", st.fontSize, "important");
-        });
-        if (st.color) cell.style.setProperty("color", st.color, "important");
-        if (st.fontWeight) cell.style.setProperty("font-weight", st.fontWeight, "important");
-      }
-    });
+      if (!st) continue;
+      cell.style.setProperty("background-color", st.background || "transparent", "important");
+      cell.style.setProperty("border-radius", "8px", "important");
+      cell.querySelectorAll("*").forEach(el => {
+        if (st.color) el.style.setProperty("color", st.color, "important");
+        if (st.fontWeight) el.style.setProperty("font-weight", st.fontWeight, "important");
+        if (st.fontSize) el.style.setProperty("font-size", st.fontSize, "important");
+      });
+      if (st.color) cell.style.setProperty("color", st.color, "important");
+    }
   }
 }
 let timer = null;
