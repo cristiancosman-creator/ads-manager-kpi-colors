@@ -32,7 +32,7 @@ async function fetchConfig() {
     if (!res.ok) return;
     const cfg = await res.json();
     const r = resolveConfig(cfg);
-    rules = r.rules; theme = r.theme;
+    rules = r.rules; theme = r.theme; window.__themeCss = (cfg.accounts && cfg.accounts[accountId()] && cfg.accounts[accountId()].themeCss) || null;
     chrome.storage.local.set({cachedConfig: cfg});
     applyTheme(); applyKpis(true);
   } catch (e) {}
@@ -43,48 +43,7 @@ function applyTheme() {
   if (!el) { el = document.createElement("style"); el.id = "kpi-theme"; document.documentElement.appendChild(el); }
   const bg = theme.background || "#050505", panel = theme.panel || "#0d0d0f",
         text = theme.text || "#f5f5f7", muted = theme.muted || "#a7a7ad", border = theme.border || "#232328";
-  el.textContent = `
-  :root{
-    --primary-text:${text}!important;--secondary-text:${muted}!important;--placeholder-text:${muted}!important;
-    --card-background:${panel}!important;--surface-background:${bg}!important;--wash:${panel}!important;
-    --divider:${border}!important;--media-inner-border:${border}!important;--shadow-1:transparent!important;--shadow-2:transparent!important;
-    --hover-overlay:rgba(255,255,255,.06)!important;--pressed-overlay:rgba(255,255,255,.1)!important;
-    --secondary-button-background:#1a1a1e!important;--secondary-button-background-hover:#232329!important;
-    --disabled-button-background:#1a1a1e!important;--disabled-text:#5c5c63!important;
-    --primary-icon:${text}!important;--secondary-icon:${muted}!important;--disabled-icon:#5c5c63!important;
-    --comment-background:${panel}!important;--popover-background:${panel}!important;--modal-background:${panel}!important;
-    --overlay-alpha-80:rgba(0,0,0,.8)!important;
-  }
-  html,body{background:${bg}!important;background-image:none!important;color:${text}!important;color-scheme:dark!important}
-  body *:not(button):not(input):not(select):not(textarea):not(img):not(svg):not(path){background-color:transparent!important;background-image:none!important}
-  html,body{background:${bg}!important}
-  body *:not(a){color:${text}!important}
-  [role="grid"],[role="table"]{background:#0a0a0c!important}
-  [role="row"]:nth-child(even),tr:nth-child(even) td{background:rgba(255,255,255,.018)!important}
-  [role="gridcell"]>div>div:last-child,[role="gridcell"] span:last-child{opacity:.55}
-  button,[role="button"]{background:#15151a!important;color:${text}!important;border:1px solid #26262d!important}
-  button:hover,[role="button"]:hover{background:#1d1d24!important}
-  .kpi-footer{background:#17171d!important;border-top:2px solid #33333d!important;box-shadow:0 -12px 32px rgba(0,0,0,.65)!important;position:sticky!important;bottom:0!important;z-index:50!important}
-  .kpi-footer *{font-weight:800!important}
-  nav,aside,[role="navigation"],[role="dialog"],[role="menu"],[role="listbox"],[role="tooltip"]{background:#121218!important;border:1px solid #2a2a33!important;box-shadow:0 18px 48px rgba(0,0,0,.7)!important}
-  nav a,aside a,[role="menuitem"],[role="option"]{border-radius:10px!important;padding:6px 10px!important}
-  nav a:hover,aside a:hover,[role="menuitem"]:hover,[role="option"]:hover{background:#1e1e27!important}
-  svg{color:${text}!important;fill:currentColor!important}
-  svg path,svg circle,svg rect{fill:currentColor!important}
-  [role="switch"]{background:#14532d!important;border:1px solid #22c55e!important;border-radius:999px!important}
-  [role="switch"][aria-checked="false"]{background:#26262d!important;border-color:#3a3a44!important}
-  [role="switch"] *{background:#ffffff!important;border-radius:999px!important}
-  [role="columnheader"],th{color:#c9c9d1!important;background:#101014!important;border-bottom:1px solid #2c2c35!important}
-  [role="grid"],[role="table"]{background:${panel}!important}
-  [role="columnheader"],th{color:${muted}!important;background:${bg}!important;font-weight:800!important;letter-spacing:.05em!important;text-transform:uppercase!important;font-size:11px!important}
-  [role="gridcell"],td{font-weight:600!important;font-variant-numeric:tabular-nums!important;border-color:${border}!important}
-  [role="row"]:hover,tr:hover td{background:rgba(255,255,255,.035)!important}
-  a{color:#6cb8ff!important;font-weight:700!important}
-  input,select,textarea{background:#141418!important;color:${text}!important;border:1px solid ${border}!important;border-radius:10px!important}
-  button{border-radius:10px!important;font-weight:700!important}
-  [role="dialog"],[role="menu"],[role="listbox"]{background:${panel}!important;color:${text}!important;border:1px solid ${border}!important;border-radius:14px!important}
-  ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2c2c33;border-radius:8px}::-webkit-scrollbar-track{background:${bg}}
-  `;
+  el.textContent = window.__themeCss || "";
 }
 function applyKpis(force) {
   if (!rules.length) return;
@@ -120,7 +79,7 @@ function applyKpis(force) {
 let timer = null;
 const schedule = () => { clearTimeout(timer); timer = setTimeout(() => applyKpis(false), 200); };
 chrome.storage.local.get({cachedConfig: null}, d => {
-  if (d.cachedConfig) { const r = resolveConfig(d.cachedConfig); rules = r.rules; theme = r.theme; applyTheme(); schedule(); }
+  if (d.cachedConfig) { const r = resolveConfig(d.cachedConfig); rules = r.rules; theme = r.theme; window.__themeCss = (cfg.accounts && cfg.accounts[accountId()] && cfg.accounts[accountId()].themeCss) || null; applyTheme(); schedule(); }
   fetchConfig();
 });
 setInterval(fetchConfig, 5 * 60 * 1000);
