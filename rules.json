@@ -1,28 +1,210 @@
-{"version": 2, "updated": "2026-12-30",
- "default": [
-  {"column": ["cost per result", "cpa", "cost per purchase"], "ranges": [
-    {"max": 32, "color": "#0a7d2c", "background": "rgba(10,125,44,.14)", "fontWeight": "800"},
-    {"min": 32, "max": 45, "color": "#9a6a00", "background": "rgba(255,193,7,.18)", "fontWeight": "700"},
-    {"min": 45, "color": "#c62828", "background": "rgba(198,40,40,.14)", "fontWeight": "800"}]},
-  {"column": ["results", "purchases", "purchase"], "ranges": [{"min": 1, "color": "#0a7d2c", "fontWeight": "800"}]},
-  {"column": ["ctr"], "ranges": [
-    {"min": 2, "color": "#0a7d2c", "background": "rgba(10,125,44,.14)", "fontWeight": "800"},
-    {"max": 0.8, "color": "#c62828", "fontWeight": "700"}]},
-  {"column": ["roas", "purchase roas"], "ranges": [
-    {"min": 2, "color": "#0a7d2c", "background": "rgba(10,125,44,.14)", "fontWeight": "800"},
-    {"max": 1, "color": "#c62828", "background": "rgba(198,40,40,.14)", "fontWeight": "800"}]}
- ],
- "accounts": {
-  "1195330039672857": [
-    {"column": ["cost per result", "cpa"], "ranges": [
-      {"max": 32, "color": "#0a7d2c", "background": "rgba(10,125,44,.16)", "fontWeight": "900"},
-      {"min": 32, "color": "#c62828", "background": "rgba(198,40,40,.16)", "fontWeight": "900"}]}
+{
+  "version": 3,
+  "updated": "2026-12-30",
+  "default": [
+    {
+      "column": [
+        "cost per result",
+        "cpa",
+        "cost per purchase"
+      ],
+      "ranges": [
+        {
+          "max": 32,
+          "color": "#0a7d2c",
+          "background": "rgba(10,125,44,.14)",
+          "fontWeight": "800"
+        },
+        {
+          "min": 32,
+          "max": 45,
+          "color": "#9a6a00",
+          "background": "rgba(255,193,7,.18)",
+          "fontWeight": "700"
+        },
+        {
+          "min": 45,
+          "color": "#c62828",
+          "background": "rgba(198,40,40,.14)",
+          "fontWeight": "800"
+        }
+      ]
+    },
+    {
+      "column": [
+        "results",
+        "purchases",
+        "purchase"
+      ],
+      "ranges": [
+        {
+          "min": 1,
+          "color": "#0a7d2c",
+          "fontWeight": "800"
+        }
+      ]
+    },
+    {
+      "column": [
+        "ctr"
+      ],
+      "ranges": [
+        {
+          "min": 2,
+          "color": "#0a7d2c",
+          "background": "rgba(10,125,44,.14)",
+          "fontWeight": "800"
+        },
+        {
+          "max": 0.8,
+          "color": "#c62828",
+          "fontWeight": "700"
+        }
+      ]
+    },
+    {
+      "column": [
+        "roas",
+        "purchase roas"
+      ],
+      "ranges": [
+        {
+          "min": 2,
+          "color": "#0a7d2c",
+          "background": "rgba(10,125,44,.14)",
+          "fontWeight": "800"
+        },
+        {
+          "max": 1,
+          "color": "#c62828",
+          "background": "rgba(198,40,40,.14)",
+          "fontWeight": "800"
+        }
+      ]
+    }
   ],
-  "1014221124305063": [
-    {"column": ["cost per result", "cpa"], "ranges": [
-      {"max": 70, "color": "#0a7d2c", "background": "rgba(10,125,44,.16)", "fontWeight": "900"},
-      {"min": 70, "max": 112, "color": "#9a6a00", "background": "rgba(255,193,7,.18)", "fontWeight": "800"},
-      {"min": 112, "color": "#c62828", "background": "rgba(198,40,40,.16)", "fontWeight": "900"}]}
-  ]
- }
+  "accounts": {
+    "1195330039672857": [
+      {
+        "column": [
+          "cost per result",
+          "cpa"
+        ],
+        "ranges": [
+          {
+            "max": 32,
+            "color": "#0a7d2c",
+            "background": "rgba(10,125,44,.16)",
+            "fontWeight": "900"
+          },
+          {
+            "min": 32,
+            "color": "#c62828",
+            "background": "rgba(198,40,40,.16)",
+            "fontWeight": "900"
+          }
+        ]
+      }
+    ],
+    "1014221124305063": {
+      "theme": {
+        "background": "#050505",
+        "panel": "#0d0d0f",
+        "text": "#f5f5f7",
+        "muted": "#9a9aa3",
+        "border": "#1f1f23",
+        "accent": "#ffffff"
+      },
+      "rules": [
+        {
+          "column": [
+            "cost per result",
+            "cpa",
+            "cost per purchase"
+          ],
+          "ranges": [
+            {
+              "max": 85,
+              "color": "#2ee66b",
+              "background": "rgba(46,230,107,.13)",
+              "fontWeight": "900",
+              "fontSize": "15px"
+            },
+            {
+              "min": 85.01,
+              "color": "#ff4d4d",
+              "background": "rgba(255,77,77,.13)",
+              "fontWeight": "900",
+              "fontSize": "15px"
+            }
+          ]
+        },
+        {
+          "column": [
+            "results",
+            "purchases",
+            "purchase"
+          ],
+          "ranges": [
+            {
+              "min": 1,
+              "color": "#2ee66b",
+              "fontWeight": "900",
+              "fontSize": "15px"
+            }
+          ]
+        },
+        {
+          "column": [
+            "amount spent"
+          ],
+          "ranges": [
+            {
+              "min": 500,
+              "color": "#ffffff",
+              "fontWeight": "900"
+            }
+          ]
+        },
+        {
+          "column": [
+            "ctr"
+          ],
+          "ranges": [
+            {
+              "min": 2,
+              "color": "#2ee66b",
+              "background": "rgba(46,230,107,.13)",
+              "fontWeight": "800"
+            },
+            {
+              "max": 0.8,
+              "color": "#ff4d4d",
+              "fontWeight": "800"
+            }
+          ]
+        },
+        {
+          "column": [
+            "roas",
+            "purchase roas"
+          ],
+          "ranges": [
+            {
+              "min": 2,
+              "color": "#2ee66b",
+              "background": "rgba(46,230,107,.13)",
+              "fontWeight": "900"
+            },
+            {
+              "max": 1,
+              "color": "#ff4d4d",
+              "background": "rgba(255,77,77,.13)",
+              "fontWeight": "900"
+            }
+          ]
+        }
+      ]
+    }
+  }
 }

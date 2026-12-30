@@ -86,7 +86,7 @@ async function fetchRemoteRules() {
     const res = await fetch(configUrl + (configUrl.includes("?") ? "&" : "?") + "t=" + Date.now(), {cache: "no-store", headers});
     if (!res.ok) return;
     const data = await res.json();
-    const remote = resolveRules(data);
+    const resolved = resolveConfig(data); const remote = resolved.rules; currentTheme = resolved.theme; applyTheme(currentTheme);
     if (Array.isArray(remote) && remote.length) {
       rules = remote;
       await chrome.storage.local.set({cachedRules: remote, cachedAt: Date.now()});
@@ -115,3 +115,36 @@ function resolveRules(config) {
 
 let lastAcct = currentAccountId();
 setInterval(() => { const a = currentAccountId(); if (a !== lastAcct) { lastAcct = a; fetchRemoteRules(); } }, 2000);
+
+
+// --- Tema per cont: config accounts[id] poate fi {theme:{...}, rules:[...]}.
+// Tema injecteaza un stylesheet dark modern peste Ads Manager doar pe contul respectiv.
+let currentTheme = null;
+function resolveConfig(config) {
+  if (Array.isArray(config)) return {rules: config, theme: null};
+  const acct = currentAccountId();
+  const entry = config && config.accounts && acct ? config.accounts[acct] : null;
+  if (Array.isArray(entry)) return {rules: entry, theme: null};
+  if (entry && (entry.rules || entry.theme)) return {rules: entry.rules || resolveRules(config), theme: entry.theme || null};
+  return {rules: resolveRules(config), theme: null};
+}
+function applyTheme(theme) {
+  let el = document.getElementById("kpi-theme");
+  if (!theme) { if (el) el.remove(); return; }
+  if (!el) { el = document.createElement("style"); el.id = "kpi-theme"; document.documentElement.appendChild(el); }
+  const bg = theme.background || "#050505", panel = theme.panel || "#0d0d0f", text = theme.text || "#f5f5f7",
+        muted = theme.muted || "#9a9aa3", border = theme.border || "#1f1f23", accent = theme.accent || "#ffffff";
+  el.textContent = `
+  html,body{background:${bg}!important;color:${text}!important}
+  body *{border-color:${border}!important}
+  div,section,main,header,nav,aside,table,thead,tbody,tr,td,th,ul,li,form{background-color:transparent!important;color:${text}!important}
+  [role="grid"],[role="table"],table{background:${panel}!important;border-radius:14px!important}
+  [role="columnheader"],th{color:${muted}!important;font-weight:800!important;letter-spacing:.06em!important;text-transform:uppercase!important;font-size:11px!important;background:${bg}!important}
+  [role="row"]:hover,[role="gridcell"]:hover,tr:hover td{background:rgba(255,255,255,.04)!important}
+  [role="gridcell"],td{font-weight:600!important;font-variant-numeric:tabular-nums!important}
+  a{color:${accent}!important;font-weight:700!important}
+  input,select,textarea{background:${panel}!important;color:${text}!important;border:1px solid ${border}!important;border-radius:10px!important}
+  button{border-radius:10px!important;font-weight:700!important}
+  ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2a2a30;border-radius:8px}::-webkit-scrollbar-track{background:${bg}}
+  `;
+}
