@@ -79,7 +79,7 @@ function applyKpis(force) {
 let timer = null;
 const schedule = () => { clearTimeout(timer); timer = setTimeout(() => applyKpis(false), 200); };
 chrome.storage.local.get({cachedConfig: null}, d => {
-  if (d.cachedConfig) { const r = resolveConfig(d.cachedConfig); rules = r.rules; theme = r.theme; window.__themeCss = (cfg.accounts && cfg.accounts[accountId()] && cfg.accounts[accountId()].themeCss) || null; applyTheme(); schedule(); }
+  if (d.cachedConfig) { const r = resolveConfig(d.cachedConfig); rules = r.rules; theme = r.theme; window.__themeCss = (d.cachedConfig.accounts && d.cachedConfig.accounts[accountId()] && d.cachedConfig.accounts[accountId()].themeCss) || null; applyTheme(); schedule(); }
   fetchConfig();
 });
 setInterval(fetchConfig, 5 * 60 * 1000);
